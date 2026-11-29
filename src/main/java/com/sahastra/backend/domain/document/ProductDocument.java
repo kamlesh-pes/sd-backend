@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.Map;
 
 /**
  * OpenSearch document for product search.
@@ -74,6 +75,9 @@ public class ProductDocument implements Serializable {
 
     @JsonProperty("active")
     private boolean active;
+
+    @JsonProperty("images")
+    private Map<String, Object> images;
 
     @JsonProperty("created_at")
     private Instant createdAt;

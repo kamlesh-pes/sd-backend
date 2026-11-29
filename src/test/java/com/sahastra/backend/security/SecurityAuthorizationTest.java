@@ -1,6 +1,7 @@
 package com.sahastra.backend.security;
 
 import com.sahastra.backend.api.controller.ProductController;
+import com.sahastra.backend.api.controller.SearchController;
 import com.sahastra.backend.api.dto.ProductResponse;
 import com.sahastra.backend.config.SecurityConfig;
 import com.sahastra.backend.security.filter.JwtAuthenticationFilter;
@@ -8,6 +9,7 @@ import com.sahastra.backend.security.filter.RateLimitFilter;
 import com.sahastra.backend.security.ratelimit.RateLimitDecision;
 import com.sahastra.backend.security.ratelimit.RateLimitService;
 import com.sahastra.backend.service.ProductService;
+import com.sahastra.backend.service.SearchService;
 import com.sahastra.backend.service.SystemSettingService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -32,7 +34,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@WebMvcTest(ProductController.class)
+@WebMvcTest({ProductController.class, SearchController.class})
 @Import({SecurityConfig.class, JwtAuthenticationFilter.class, RateLimitFilter.class})
 class SecurityAuthorizationTest {
     @Autowired
@@ -43,6 +45,9 @@ class SecurityAuthorizationTest {
 
     @MockBean
     private ProductService productService;
+
+    @MockBean
+    private SearchService searchService;
 
     @MockBean
     private com.sahastra.backend.security.util.JwtTokenUtil jwtTokenUtil;
@@ -69,6 +74,18 @@ class SecurityAuthorizationTest {
                 .andExpect(status().isOk())
                 .andExpect(header().string("X-Content-Type-Options", "nosniff"))
                 .andExpect(header().string("X-Frame-Options", "DENY"));
+    }
+
+    @Test
+    void unauthenticatedSearchEndpointsAreAccessible() throws Exception {
+        when(searchService.search(any())).thenReturn(Page.empty());
+        when(searchService.suggestions("m", 10)).thenReturn(java.util.List.of());
+
+        mockMvc.perform(get("/api/v1/search").param("query", "m"))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/v1/search/suggest").param("q", "m"))
+                .andExpect(status().isOk());
     }
 
     @Test

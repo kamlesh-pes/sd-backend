@@ -87,6 +87,10 @@ public class SearchService {
             return SearchProductResponse.builder().build();
         }
 
+        return mapDocument(document, hit.score());
+    }
+
+    SearchProductResponse mapDocument(ProductDocument document, Double score) {
         return SearchProductResponse.builder()
                 .id(document.getId())
                 .sku(document.getSku())
@@ -98,8 +102,9 @@ public class SearchService {
                 .effectivePrice(document.getEffectivePrice())
                 .stock(document.getStock())
                 .active(document.isActive())
+                .images(document.getImages())
                 .createdAt(document.getCreatedAt())
-                .score(hit.score() != null ? hit.score() : 0.0)
+                .score(score != null ? score : 0.0)
                 .build();
     }
 }

@@ -83,6 +83,7 @@ public class ProductIndexService {
                 .discountEndsAt(product.getDiscountEndsAt())
                 .stock(product.getStock())
                 .active(product.isActive())
+                .images(product.getImages())
                 .createdAt(product.getCreatedAt())
                 .updatedAt(product.getUpdatedAt())
                 .suggest(ProductDocument.SuggestField.builder()

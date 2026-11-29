@@ -6,6 +6,7 @@ import lombok.Value;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.Map;
 
 /**
  * Search result for product queries.
@@ -25,6 +26,7 @@ public class SearchProductResponse {
     BigDecimal effectivePrice;
     int stock;
     boolean active;
+    Map<String, Object> images;
     Instant createdAt;
     double score;
 }

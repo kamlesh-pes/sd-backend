@@ -67,6 +67,18 @@ curl.exe --insecure --user $credentials --request PUT "https://localhost:9200/pr
 `--insecure` is for local self-signed certificates only. In production, trust the
 OpenSearch CA certificate instead of disabling certificate verification.
 
+To verify that the OpenSearch root CA is present in the PKCS12 truststore, run
+this in PowerShell. Update the truststore path if OpenSearch is installed in a
+different location, and use the truststore's password if it is not `changeit`:
+
+```powershell
+keytool -list -v `
+  -alias opensearch-root-ca `
+  -keystore "C:\Users\Administrator\Downloads\opensearch-3.9.0-windows-x64\opensearch-3.9.0\config\opensearch-truststore-new.p12" `
+  -storetype PKCS12 `
+  -storepass changeit
+```
+
 The local Docker Compose OpenSearch service has security disabled and uses HTTP;
 create the index with:
 

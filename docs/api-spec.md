@@ -214,7 +214,7 @@ All fields are required. The new password must be 8–255 characters.
 
 ### `GET /search`
 
-- **Authentication:** Required by the current security configuration
+- **Authentication:** Public
 - **Request body:** None
 - **Query parameters:**
   - `query` (optional): text query.
@@ -223,13 +223,15 @@ All fields are required. The new password must be 8–255 characters.
   - `sortBy` (optional, default `relevance`): documented values are `relevance`, `price_asc`, `price_desc`, and `newest`.
   - `page` (optional, default `0`): zero-based page index.
   - `size` (optional, default `20`): page size, from 1 through 100.
-- **Success:** `200`; page of search results in the standard envelope.
+- **Success:** `200`; page of search results in the standard envelope. Each result
+  includes the product `images` map (for example, `primary` and `thumbnail` URLs)
+  when image metadata is available.
 
 **Implementation note:** The current search service applies pagination to the OpenSearch request, but does not yet apply the query, filters, or sort parameter.
 
 ### `GET /search/suggest`
 
-- **Authentication:** Required by the current security configuration
+- **Authentication:** Public
 - **Request body:** None
 - **Query parameters:**
   - `q` (required): non-blank suggestion prefix.
